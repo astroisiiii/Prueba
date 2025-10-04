@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Mapa de Chile con Contaminantes de la Flora</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Hoja de estilos de Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <style>
+    #map {
+      height: 100vh; /* Ocupa todo el alto de la pantalla */
+    }
+  </style>
+</head>
+<body>
+
+  <div id="map"></div>
+
+  <!-- Script de Leaflet -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    // Crear el mapa y centrarlo en Chile
+    var map = L.map('map').setView([-33.45, -70.6667], 5); // Santiago como centro
+
+    // Cargar mapa base desde OpenStreetMap
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Datos ficticios con contaminación de la flora
+    var puntos = [
+      {
+        nombre: "Santiago",
+        lat: -33.4489,
+        lng: -70.6693,
+        contaminantes: {
+          SO2: "25 µg/m³",
+          O3: "90 µg/m³",
+          PM25: "35 µg/m³",
+          NOx: "50 µg/m³"
+        }
+      },
+      {
+        nombre: "Valparaíso",
+        lat: -33.0472,
+        lng: -71.6127,
+        contaminantes: {
+          SO2: "15 µg/m³",
+          O3: "75 µg/m³",
+          PM25: "28 µg/m³",
+          NOx: "40 µg/m³"
+        }
+      },
+      {
+        nombre: "Concepción",
+        lat: -36.8201,
+        lng: -73.0444,
+        contaminantes: {
+          SO2: "18 µg/m³",
+          O3: "82 µg/m³",
+          PM25: "30 µg/m³",
+          NOx: "45 µg/m³"
+        }
+      },
+      {
+        nombre: "La Serena",
+        lat: -29.9045,
+        lng: -71.2489,
+        contaminantes: {
+          SO2: "12 µg/m³",
+          O3: "60 µg/m³",
+          PM25: "22 µg/m³",
+          NOx: "35 µg/m³"
+        }
+      }
+    ];
+
+    // Añadir los marcadores con datos de contaminantes
+    puntos.forEach(function(punto) {
+      var popupContent = `<b>${punto.nombre}</b><br>
+        <ul>
+          <li><b>SO₂:</b> ${punto.contaminantes.SO2}</li>
+          <li><b>O₃:</b> ${punto.contaminantes.O3}</li>
+          <li><b>PM2.5:</b> ${punto.contaminantes.PM25}</li>
+          <li><b>NOₓ:</b> ${punto.contaminantes.NOx}</li>
+        </ul>`;
+
+      L.marker([punto.lat, punto.lng])
+        .addTo(map)
+        .bindPopup(popupContent);
+    });
+  </script>
+
+</body>
+</html>
